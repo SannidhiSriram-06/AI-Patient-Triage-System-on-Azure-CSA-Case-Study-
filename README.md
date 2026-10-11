@@ -32,7 +32,7 @@ User → Flask App (Azure App Service, Linux) → Azure OpenAI (triage classific
 
 ## 🚀 Functionality
 
-1. User submits symptoms via the web form (`index.html`)
+1. User submits symptoms via the web form (`templates/index.html`)
 2. Flask sends a structured prompt to Azure OpenAI (`app.py`)
 3. Model returns a free-text triage classification and reasoning (prompted to pick one of: Urgent Care / Non-Urgent Visit / Self Care)
 4. Result is rendered back to the user
@@ -58,14 +58,12 @@ This is a POC-level deployment — see [Limitations](#-limitations-poc-scope) be
 ```
 AI-Patient-Triage-System-on-Azure-CSA-Case-Study-/
 ├── app.py                          # Flask app: routes, Azure OpenAI call, Table Storage write
-├── index.html                      # Web form (rendered via Flask render_template; see note below)
+├── templates/index.html            # Web form (rendered via Flask render_template)
 ├── requirements.txt                # flask, gunicorn, azure-data-tables, openai
 ├── Azure Architecture Diagram.png  # Architecture diagram
 ├── Azure Triage Deployment.pdf     # Deployment evidence / validation screenshots
 └── AI Patient Triage System.docx   # Case study write-up
 ```
-
-> **Note:** `render_template("index.html")` looks for the file in a `templates/` folder, but `index.html` sits at the repo root here. To run the app locally, move it to `templates/index.html`.
 
 ---
 
